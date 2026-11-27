@@ -245,3 +245,19 @@ a.client-block{transition:border-color .2s var(--ease),transform .2s var(--ease)
 .crane-bar{width:min(260px,50vw);height:3px;border-radius:2px;background:rgba(30,26,46,.18);overflow:hidden}
 .crane-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
 @media (max-width:640px){.crane{height:520vh}.crane-cap{top:12vh}}
+/* brand product grid */
+.brand-sec{padding:48px 0 72px}
+.bmeta{color:var(--ink2);margin-bottom:24px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;list-style:none}
+.pc2 a{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.pc2 a:hover{border-color:rgba(75,63,114,.45);transform:translateY(-3px)}
+.pc2 figure{aspect-ratio:16/10;overflow:hidden;background:#eceaf2}
+.pc2 img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .5s var(--ease)}
+.pc2 a:hover img{transform:scale(1.05)}
+.pc2b{display:flex;flex-direction:column;gap:8px;padding:20px 20px 22px}
+.pc2b h3{font-size:19px;line-height:26px}
+.pc2g{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px var(--hf);color:var(--accent)}
+.pc2g svg{width:16px;height:16px;transition:transform .2s var(--ease)}.pc2 a:hover .pc2g svg{transform:translateX(4px)}
+.pbody .pgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pbody .pc2b{padding:16px}.pbody .pc2b h3{font-size:16px;line-height:24px}
+.banner-section{padding:56px 0}@media (max-width:640px){.banner-section{padding:40px 0}}
