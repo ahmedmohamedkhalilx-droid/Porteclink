@@ -165,3 +165,48 @@ h1,h2,h3,h4{font-family:var(--hf);font-weight:500;letter-spacing:0;line-height:1
  .banner-section{padding:48px 0}.content-section{padding-top:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.hero video{display:none}.hero{background:var(--deep) url(media/hero-poster.jpg) center/cover}}
+/* ---- motion and gestures ---- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+.p4-hdr{view-transition-name:hdr}
+.rv{transition-delay:var(--d,0ms)}
+.p4-hdr{transition:box-shadow .2s var(--ease),transform .3s var(--ease)}.p4-hdr.hide{transform:translateY(-100%)}
+/* hero entrance and scroll */
+.hero video{transform:scale(var(--hs,1.06));transform-origin:center top;will-change:transform}
+.hero h1 .wd{display:inline-block;animation:wordin .8s var(--ease) both;animation-delay:calc(var(--i)*70ms + 150ms)}
+@keyframes wordin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero p,.hero .act{animation:wordin .8s var(--ease) both;animation-delay:.6s}.hero .act{animation-delay:.75s}
+.scrollcue{position:absolute;left:50%;bottom:20px;width:24px;height:40px;margin-left:-12px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px}
+.scrollcue:after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* heading underline draws in */
+.sh h2:after,.sec-title h2:after{content:"";display:block;width:48px;height:3px;margin-top:12px;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .7s .2s var(--ease)}
+.sh.in h2:after,.sec-title.in h2:after{transform:scaleX(1)}
+.band h2:after{background:var(--lav)}
+/* tilt on hover */
+.tilt{--rx:0deg;--ry:0deg;--ty:0px}.tilt:hover{--ty:-3px}
+.tile.tilt,.tile.tilt:hover,.ind.tilt,.ind.tilt:hover,.product-block.tilt,.product-block.tilt:hover,.pcard.tilt{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty))}
+.tile .tic{transition:transform .3s var(--ease)}.tile:hover .tic{transform:translateY(-4px) rotate(-6deg)}
+.ind img{transition:transform .3s var(--ease)}.ind:hover img{transform:scale(1.08)}
+.lg{transition:border-color .2s var(--ease),transform .2s var(--ease)}.lg:hover{border-color:rgba(75,63,114,.4);transform:translateY(-2px)}
+.disc img{transform:scale(1.14) translateY(var(--py,0px));will-change:transform}
+/* tab panel and expand */
+.sub_prod_desc.swap{animation:fadeup .4s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.more-con{animation:fadeup .4s var(--ease)}
+/* mobile menu */
+@media (max-width:1000px){.p4-nav.open>ul>li{animation:navin .35s var(--ease) both;animation-delay:calc(var(--i)*40ms)}}
+@keyframes navin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+/* photo viewer */
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(18,13,32,.92);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility .25s;touch-action:pan-y}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:92vw;max-height:84vh;border-radius:12px;transform:scale(.94) translateX(var(--dx,0px));opacity:0;transition:transform .3s var(--ease),opacity .3s var(--ease);user-select:none;-webkit-user-drag:none;cursor:zoom-in}
+.lb.on img{transform:scale(var(--z,1)) translateX(var(--dx,0px));opacity:1}.lb img.z{cursor:zoom-out}
+.lb button{position:absolute;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer;transition:background-color .15s var(--ease)}
+.lb button:hover{background:rgba(255,255,255,.2)}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;margin-top:-24px}.lb .nx{right:16px;top:50%;margin-top:-24px}
+.lb .ct{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#d9d3ea;font-size:14px}
+.lb.single .pv,.lb.single .nx{display:none}
+.brand-prod-slider img{pointer-events:auto}
+@media (max-width:1000px){.p4-nav .fly{display:none}}
