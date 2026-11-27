@@ -1,0 +1,42 @@
+/* Crane intro: a mobile crane lifts a shipping container, turns it, and the doors open onto the site */
+.ptl{position:fixed;inset:0;z-index:300;background:#f6f4fa;overflow:hidden;opacity:1}
+.ptl *{box-sizing:border-box}
+#ptl-fit{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px}
+#ptl-cam{position:absolute;left:0;top:0;width:1600px;height:900px}
+#ptl-svg{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible}
+.ptl .cper{position:absolute;left:0;top:0;width:0;height:0;perspective:1700px}
+.ptl .cwrap{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.ptl .cbox{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;--L:480px;--H:170px;--W:170px}
+.ptl .face{position:absolute;backface-visibility:hidden;overflow:hidden}
+.ptl .side{width:var(--L);height:var(--H);left:calc(var(--L)/-2);top:calc(var(--H)/-2);
+ background:repeating-linear-gradient(90deg,#cf432b 0 6px,#b03521 6px 8px,#d84e37 8px 12px);}
+.ptl .side:before,.ptl .side:after{content:"";position:absolute;left:0;right:0;height:9px;background:#7f2617}
+.ptl .side:before{top:0}.ptl .side:after{bottom:0}
+.ptl .s-front{transform:translateZ(calc(var(--W)/2))}
+.ptl .s-back{transform:rotateY(180deg) translateZ(calc(var(--W)/2));filter:brightness(.82)}
+.ptl .side .lbl{position:absolute;left:46px;top:46px;font:600 22px/26px "Poppins",system-ui,sans-serif;letter-spacing:.14em;color:#fff;opacity:.92}
+.ptl .side .code{position:absolute;left:46px;top:78px;font:500 11px/14px "DM Sans",system-ui,sans-serif;letter-spacing:.12em;color:#fff;opacity:.8}
+.ptl .side .cc{position:absolute;width:22px;height:18px;background:#43201b;border-radius:2px}
+.ptl .side .cc.a{left:0;top:0}.ptl .side .cc.b{right:0;top:0}.ptl .side .cc.c{left:0;bottom:0}.ptl .side .cc.d{right:0;bottom:0}
+.ptl .top{width:var(--L);height:var(--W);left:calc(var(--L)/-2);top:calc(var(--W)/-2);background:linear-gradient(90deg,#c13f2a,#ca4730);transform:rotateX(90deg) translateZ(calc(var(--H)/2))}
+.ptl .end{width:var(--W);height:var(--H);left:calc(var(--W)/-2);top:calc(var(--H)/-2);background:#a8341f}
+.ptl .e-door{transform:rotateY(90deg) translateZ(calc(var(--L)/2));overflow:visible;backface-visibility:visible}
+.ptl .e-back{transform:rotateY(-90deg) translateZ(calc(var(--L)/2));filter:brightness(.8)}
+.ptl .hole{position:absolute;left:9px;right:9px;top:9px;bottom:9px;background:#1a1428;overflow:hidden}
+.ptl .int{position:absolute;inset:0;background:radial-gradient(closest-side,#ffffff 0,#ece7fa 38%,#8d80c4 78%,#4b3f72 100%);opacity:var(--glow,0)}
+.ptl .int img{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);opacity:calc(var(--glow,0) * var(--lg,1))}
+.ptl .door{position:absolute;top:9px;bottom:9px;width:calc(50% - 9px);overflow:hidden;
+ background:repeating-linear-gradient(90deg,#c8402a 0 5px,#ab3320 5px 7px,#d24c35 7px 10px);backface-visibility:visible;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.ptl .dl{left:9px;transform-origin:left center;transform:rotateY(var(--dl,0deg))}
+.ptl .dr{right:9px;transform-origin:right center;transform:rotateY(var(--dr,0deg))}
+.ptl .door i{position:absolute;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#3b3540,#9c97a6 45%,#3b3540)}
+.ptl .dl i.r1{left:34%}.ptl .dl i.r2{left:70%}.ptl .dr i.r1{left:28%}.ptl .dr i.r2{left:64%}
+.ptl .door b{position:absolute;top:46%;width:14px;height:8px;border-radius:2px;background:#2b2630}
+.ptl .dl b{right:14px}.ptl .dr b{left:14px}
+.ptl .end .cc{position:absolute;width:12px;height:12px;background:#43201b;border-radius:2px;z-index:2}
+.ptl .end .cc.a{left:0;top:0}.ptl .end .cc.b{right:0;top:0}.ptl .end .cc.c{left:0;bottom:0}.ptl .end .cc.d{right:0;bottom:0}
+.ptl-skip{position:fixed;right:24px;bottom:24px;z-index:310;height:44px;padding:0 20px;border-radius:10px;border:1px solid rgba(30,26,46,.2);background:#fff;color:#1e1a2e;font:500 15px/1 "Poppins",system-ui,sans-serif;cursor:pointer;transition:background-color .15s ease,transform .15s ease}
+.ptl-skip:hover{background:#ebe7f5}.ptl-skip:active{transform:scale(.97)}
+.ptl-cap{position:fixed;left:0;right:0;bottom:32px;z-index:305;text-align:center;font:500 14px/20px "DM Sans",system-ui,sans-serif;color:#4f4a63;pointer-events:none}
+body.ptl-lock{overflow:hidden}
+.ptl-replay{background:none;border:0;color:#a79fc0;font:inherit;cursor:pointer;margin-left:16px;text-decoration:underline;text-underline-offset:3px}.ptl-replay:hover{color:#fff}
