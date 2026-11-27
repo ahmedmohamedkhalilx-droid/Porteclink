@@ -224,10 +224,10 @@ function boot() {
   var SL = 3.4;
   function frame(p, dt, speed) {
     /* hoist, turn, open */
-    var up = eout(prog(p, 0, .26)), yaw = -Math.PI / 2 * eio(prog(p, .30, .52));
-    var rodA = eio(prog(p, .60, .66)), open = eio(prog(p, .66, .80)), dolly = eio(prog(p, .80, .96));
+    var up = eio(prog(p, 0, .85)), yaw = 0;
+    var rodA = 0, open = 0, dolly = 0;
     var cy = lerp(-5.2, 8.2, up);                                   /* container centre height */
-    var a = (lerp(41, 47, eio(prog(p, .1, .55)))) * Math.PI / 180;  /* boom luffs, which moves the tip sideways */
+    var a = (lerp(41, 44, eio(prog(p, .1, .85)))) * Math.PI / 180;  /* boom luffs, which moves the tip sideways */
     var T = new THREE.Vector3(PV.x - BL * Math.cos(a), PV.y + BL * Math.sin(a), PV.z);
     /* pendulum: lags the tip, then settles */
     var vx = dt > 0 ? (T.x - prevTipX) / dt : 0; prevTipX = T.x;
@@ -259,7 +259,7 @@ function boot() {
     /* camera: low and looking up, orbiting; then into the container */
     var ly = ctr.position.y, cx = T.x - ly * Math.sin(th), cyw = T.y + ly * Math.cos(th);   /* container centre in world */
     var cen = new THREE.Vector3(cx, cyw, 0);
-    var az = lerp(-.34, .2, eio(prog(p, 0, .62)));
+    var az = lerp(-.2, .12, eio(prog(p, 0, .85)));
     var tgt = new THREE.Vector3(cx, lerp(5.5, cen.y + .4, eout(prog(p, 0, .3))), 0);
     var r = fitR - 3 * eio(prog(p, .2, .8));
     var pos = new THREE.Vector3(tgt.x + Math.sin(az) * r, 3.4 + (cen.y - 5) * .12, tgt.z + Math.cos(az) * r);
@@ -273,9 +273,8 @@ function boot() {
     sun.target.position.set(cen.x, cen.y, 0);
     /* page layers */
     bg.style.transform = 'translate3d(0,' + (-p * 4).toFixed(2) + '%,0) scale(' + (1.12 + p * .03).toFixed(3) + ')';
-    veil.style.opacity = prog(p, .93, 1).toFixed(3);
+    veil.style.opacity = 0;
     caps.forEach(function (c) { var a0 = +c.dataset.a, a1 = +c.dataset.b; c.style.opacity = clamp(Math.min(prog(p, a0, a0 + .04), 1 - prog(p, a1 - .05, a1)), 0, 1).toFixed(3); c.style.transform = 'translateY(' + ((1 - clamp(Math.min(prog(p, a0, a0 + .04), 1 - prog(p, a1 - .05, a1)), 0, 1)) * 16).toFixed(1) + 'px)'; });
-    steps.forEach(function (s, i) { var lo = [0, .3, .6][i], hi = [.3, .6, 1.01][i]; s.classList.toggle('on', p >= lo && p < hi); });
     if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
   }
 

@@ -230,7 +230,7 @@ a.lg:hover{border-color:rgba(75,63,114,.45);transform:translateY(-2px)}
 .pcap{margin:8px 0 0;font-size:15px;line-height:22px;color:var(--ink)}
 a.client-block{transition:border-color .2s var(--ease),transform .2s var(--ease)}a.client-block:hover{border-color:rgba(75,63,114,.45);transform:translateY(-2px)}
 /* scroll-driven crane section */
-.crane{position:relative;height:620vh;background:#dfe2ea;display:none}
+.crane{position:relative;height:300vh;background:#dfe2ea;display:none}
 .crane.ready{display:block}
 .crane-stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .crane-bg{position:absolute;inset:-6%;background:#cfd5e0 url(media/hero-poster.jpg) center/cover no-repeat;filter:saturate(.85) contrast(1.02);will-change:transform}
@@ -244,7 +244,7 @@ a.client-block{transition:border-color .2s var(--ease),transform .2s var(--ease)
 .crane-steps li{opacity:.4;transition:opacity .25s var(--ease)}.crane-steps li.on{opacity:1}
 .crane-bar{width:min(260px,50vw);height:3px;border-radius:2px;background:rgba(30,26,46,.18);overflow:hidden}
 .crane-bar i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-@media (max-width:640px){.crane{height:520vh}.crane-cap{top:12vh}}
+@media (max-width:640px){.crane{height:260vh}.crane-cap{top:12vh}}
 /* brand product grid */
 .brand-sec{padding:48px 0 72px}
 .bmeta{color:var(--ink2);margin-bottom:24px}
