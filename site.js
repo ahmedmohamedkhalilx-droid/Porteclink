@@ -65,10 +65,13 @@ if(fine&&!reduce)$$('.tile,.ind,.product-block,.pcard').forEach(function(el){el.
  el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');el.style.setProperty('--ry',(x*9).toFixed(2)+'deg')});
  el.addEventListener('pointerleave',function(){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
 /* logo rails: auto-advance and momentum */
-$$('.rail.logos').forEach(function(el){if(reduce)return;var paused=false,t;
- function adv(){if(paused||document.hidden)return;var c=el.firstElementChild,s=c?c.getBoundingClientRect().width+16:300;
-  if(el.scrollLeft>el.scrollWidth-el.clientWidth-4)el.scrollTo({left:0,behavior:'smooth'});else el.scrollBy({left:s,behavior:'smooth'})}
- t=setInterval(adv,3200);
+$$('.rail.logos').forEach(function(el){if(reduce)return;var paused=false;
+ /* continuous slide: the logos are repeated once and the track loops without a visible jump */
+ [].slice.call(el.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.tabIndex=-1;if(k.querySelector('img'))k.querySelector('img').alt='';el.appendChild(k)});
+ el.classList.add('marquee');
+ (function slide(){
+  if(!paused&&!document.hidden){var half=el.scrollWidth/2;el.scrollLeft+=.7;if(el.scrollLeft>=half)el.scrollLeft-=half}
+  requestAnimationFrame(slide)})();
  ['pointerenter','pointerdown','focusin','touchstart'].forEach(function(ev){el.addEventListener(ev,function(){paused=true})});
  ['pointerleave','focusout'].forEach(function(ev){el.addEventListener(ev,function(){paused=false})});
  var vx=0,lx=0,lt=0,drag=false;
