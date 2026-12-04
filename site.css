@@ -245,3 +245,6 @@ a.client-block{transition:border-color .2s var(--ease),transform .2s var(--ease)
 .pbody .pgrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .pbody .pc2b{padding:16px}.pbody .pc2b h3{font-size:16px;line-height:24px}
 .banner-section{padding:56px 0}@media (max-width:640px){.banner-section{padding:40px 0}}
+
+/* room for the lift on hover, so the card keeps its whole outline */
+.rail.logos{padding:8px 4px 10px;margin:-8px -4px -10px}
