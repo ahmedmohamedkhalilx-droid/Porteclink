@@ -1,0 +1,7 @@
+Portec Link: home page demo
+
+Double-click "index.html" to open it in Chrome, Edge, Safari or Firefox.
+No internet connection is needed. Keep the files and folders together.
+
+This is a one-page design demo. The animations play, but links and buttons
+do not open other pages yet.
